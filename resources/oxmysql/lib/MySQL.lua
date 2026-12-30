@@ -101,7 +101,8 @@ end
 MySQL.execute = MySQL.query
 MySQL.fetch = MySQL.query
 
-function MySQL.ready(cb) SetTimeout(0, cb) end
+-- MySQL.ready(cb), MySQL.ready.await(): the database is there from the start.
+MySQL.ready = setmetatable({ await = function() return true end }, { __call = function(_, cb) SetTimeout(0, cb) end })
 function MySQL.isReady() return true end
 function MySQL.awaitConnection() return true end
 -- mysql-async: MySQL.store(sql, cb) hands the query back for later.
